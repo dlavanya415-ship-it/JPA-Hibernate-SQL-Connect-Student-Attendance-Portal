@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:attendance_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 1000
+          fetch_size: 500
+        order_inserts: true
+        order_updates: true
+        batch_versioned_data: true
+
+attendance:
+  portal:
+    dataset-size: 55000
+    batch-size: 1000
+    default-page-size: 25
+    max-page-size: 100
+    max-page-index: 10000
+    max-query-length: 80
+    seed-budget-ms: 15000
+    query-budget-ms: 300

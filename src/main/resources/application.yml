@@ -1,0 +1,73 @@
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: student-attendance-jpa
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:mem:attendance;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER:org.h2.Driver}
+    hikari:
+      pool-name: attendance-hikari
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:10}
+      minimum-idle: ${DB_POOL_MIN_IDLE:2}
+      connection-timeout: ${DB_CONN_TIMEOUT_MS:10000}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${HIBERNATE_DDL_AUTO:update}
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: ${HIBERNATE_BATCH_SIZE:1000}
+          fetch_size: ${HIBERNATE_FETCH_SIZE:500}
+        order_inserts: true
+        order_updates: true
+        batch_versioned_data: true
+        default_batch_fetch_size: 100
+        generate_statistics: false
+        format_sql: false
+
+attendance:
+  portal:
+    dataset-size: ${ATTENDANCE_DATASET_SIZE:55000}
+    batch-size: ${ATTENDANCE_BATCH_SIZE:1000}
+    default-page-size: ${ATTENDANCE_DEFAULT_PAGE_SIZE:25}
+    max-page-size: ${ATTENDANCE_MAX_PAGE_SIZE:100}
+    max-page-index: ${ATTENDANCE_MAX_PAGE_INDEX:10000}
+    max-query-length: ${ATTENDANCE_MAX_QUERY_LENGTH:80}
+    seed-budget-ms: ${ATTENDANCE_SEED_BUDGET_MS:15000}
+    query-budget-ms: ${ATTENDANCE_QUERY_BUDGET_MS:300}
+    allowed-departments:
+      - COMPUTER_SCIENCE
+      - ELECTRONICS
+      - MECHANICAL
+      - CIVIL
+      - BIOTECHNOLOGY
+      - MATHEMATICS
+      - DATA_SCIENCE
+    allowed-statuses:
+      - PRESENT
+      - LATE
+      - ABSENT
+      - EXCUSED
+    allowed-sort-fields:
+      - studentCode
+      - studentName
+      - department
+      - semester
+      - attendancePercent
+      - recordedDate
+
+logging:
+  level:
+    root: INFO
+    com.portal.attendance: INFO
+    org.hibernate.SQL: WARN

@@ -1,0 +1,6 @@
+{
+  "name": "Student Attendance JPA Portal",
+  "description": "Production-ready Java 21 Spring Boot JPA/Hibernate SQL Connect project for batch-seeding and querying 55,000 student attendance records, with an interactive API preview and project source explorer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
